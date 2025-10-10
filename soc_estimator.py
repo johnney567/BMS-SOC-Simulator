@@ -3,6 +3,10 @@
 
 import numpy as np
 import matplotlib.pyplot as plt
+import os
+
+# Ensure figures directory exists
+os.makedirs("figures", exist_ok=True)
 
 # Battery Parameters
 nominal_capacity_Ah = 50.0      # Total capacity of Li-ion pack
@@ -38,7 +42,7 @@ for step, current in enumerate(current_profile_A):
 
     soc_values.append(soc)
 
-# Plot results
+# Plot and save results
 plt.figure(figsize=(10, 5))
 plt.plot(soc_values, marker='o', linestyle='-', color='b')
 plt.title("BMS SOC Estimation Using Coulomb Counting + Voltage Correction")
@@ -50,6 +54,14 @@ plt.grid(True)
 plt.axhline(y=20, color='r', linestyle='--', label="Low SOC Warning")
 plt.legend()
 plt.tight_layout()
-plt.show(block=True)  # Keeps the plot window open
+
+# Save figure instead of (or in addition to) showing
+plt.savefig("figures/soc_estimation.png", dpi=300, bbox_inches='tight')
+print("Graph saved to figures/soc_estimation.png")
+
+# Optional: still show the plot (comment out if running headless)
+# plt.show()
 
 print("Final SOC:", round(soc_values[-1], 1), "%")
+
+
